@@ -1,36 +1,35 @@
-package com.example.uikit_lybrary.components
+package com.example.uikit.components
 
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.Composable
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.uikit_lybrary.ui.accent
-
+import com.example.uikit.ui.accent
+import com.example.uikit.ui.inputStroke
+import com.example.uikit.ui.white
 
 @Composable
 fun AppToggle(
     checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit
-){
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
+) {
     Switch(
         checked = checked,
         onCheckedChange = onCheckedChange,
+        modifier = modifier,
         colors = SwitchDefaults.colors(
-            checkedThumbColor = MaterialTheme.colorScheme.primary,
+            checkedThumbColor = white,
             checkedTrackColor = accent,
-            uncheckedThumbColor = MaterialTheme.colorScheme.secondary,
-            uncheckedTrackColor = MaterialTheme.colorScheme.secondaryContainer,
+            uncheckedThumbColor = white,
+            uncheckedTrackColor = inputStroke
         )
     )
 }
 
 @Preview(showBackground = true)
 @Composable
-fun TogglePreview(){
-    AppToggle(
-        checked = true,
-        onCheckedChange = {}
-    )
+private fun AppTogglePreview() {
+    AppToggle(checked = true, onCheckedChange = {})
 }
-

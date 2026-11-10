@@ -1,6 +1,5 @@
 package com.example.matuleuikit
 
-import android.R.attr.checked
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -11,26 +10,25 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.matuleuikit.ui.theme.MatuleUIKitTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.example.uikit_lybrary.components.AppToggle
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import com.example.uikit.components.AppToggle
+import com.example.uikit.ui.MatuleTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            MatuleUIKitTheme {
+            MatuleTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting(
                         name = "Android",
                         modifier = Modifier.padding(innerPadding)
-
                     )
                 }
             }
@@ -40,18 +38,12 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
-
     var checked by remember { mutableStateOf(true) }
     Column(modifier = modifier) {
-        Text(
-            text = "Hello $name!",
-            modifier = modifier
-        )
+        Text(text = "Hello $name!")
         AppToggle(
             checked = checked,
-            onCheckedChange = {newState ->
-                checked = newState
-            }
+            onCheckedChange = { newState -> checked = newState }
         )
     }
 }
@@ -59,7 +51,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
-    MatuleUIKitTheme {
+    MatuleTheme {
         Greeting("Android")
     }
 }
