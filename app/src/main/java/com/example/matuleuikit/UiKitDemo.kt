@@ -1,0 +1,83 @@
+package com.example.matuleuikit
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import com.example.uikit.components.AppButton
+import com.example.uikit.components.AppButtonSize
+import com.example.uikit.components.AppButtonStyle
+import com.example.uikit.components.AppChip
+import com.example.uikit.components.AppTextField
+import com.example.uikit.ui.spacing16
+import com.example.uikit.ui.spacing20
+import com.example.uikit.ui.title2Semibold
+
+/** Экран-витрина: показывает все компоненты UIKit во всех состояниях. */
+@Composable
+fun UiKitDemo(modifier: Modifier = Modifier) {
+    var chipSelected by remember { mutableStateOf(true) }
+    var empty by remember { mutableStateOf("") }
+    var filled by remember { mutableStateOf("Иван") }
+    var labeled by remember { mutableStateOf("") }
+    var withError by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("123456789") }
+    var date by remember { mutableStateOf("") }
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = spacing20, vertical = spacing16),
+        verticalArrangement = Arrangement.spacedBy(spacing16)
+    ) {
+        DemoTitle("Кнопки Big")
+        AppButton("Подтвердить", {}, style = AppButtonStyle.Primary)
+        AppButton("Подтвердить", {}, style = AppButtonStyle.Primary, enabled = false)
+        AppButton("Подтвердить", {}, style = AppButtonStyle.Outlined)
+        AppButton("Подтвердить", {}, style = AppButtonStyle.Secondary)
+
+        DemoTitle("Кнопки Small")
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing16)) {
+            AppButton("Добавить", {}, size = AppButtonSize.Small)
+            AppButton("Убрать", {}, size = AppButtonSize.Small, style = AppButtonStyle.Outlined)
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing16)) {
+            AppButton("Добавить", {}, size = AppButtonSize.Small, enabled = false)
+            AppButton("Подтвердить", {}, size = AppButtonSize.Small, style = AppButtonStyle.Secondary)
+        }
+
+        DemoTitle("Чипсы")
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing16)) {
+            AppChip("Популярные", selected = chipSelected, onClick = { chipSelected = !chipSelected })
+            AppChip("Популярные", selected = !chipSelected, onClick = { chipSelected = !chipSelected })
+        }
+
+        DemoTitle("Поля ввода")
+        AppTextField(empty, { empty = it }, placeholderText = "Введите имя")
+        AppTextField(filled, { filled = it }, placeholderText = "Введите имя")
+        AppTextField(labeled, { labeled = it }, label = "Имя", placeholderText = "Введите имя")
+        AppTextField(
+            withError, { withError = it },
+            placeholderText = "Имя",
+            errorText = if (withError.isEmpty()) "Введите ваше имя" else null
+        )
+        AppTextField(password, { password = it }, isPassword = true)
+        AppTextField(date, { date = it }, placeholderText = "--.--.----")
+    }
+}
+
+@Composable
+private fun DemoTitle(text: String) {
+    Text(text = text, style = title2Semibold)
+}
