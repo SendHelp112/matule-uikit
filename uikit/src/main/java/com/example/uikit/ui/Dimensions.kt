@@ -1,4 +1,4 @@
-package com.example.uikit_lybrary.ui
+package com.example.uikit.ui
 
 import androidx.compose.ui.unit.dp
 
@@ -13,3 +13,4 @@ val spacing40 = 40.dp
 val spacing48 = 48.dp
 val spacing56 = 56.dp
 val spacing64 = 64.dp
+val cornerRadius = 10.dp
