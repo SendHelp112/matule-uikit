@@ -14,18 +14,25 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.example.uikit.components.AppBottomSheet
 import com.example.uikit.components.AppButton
 import com.example.uikit.components.AppButtonSize
 import com.example.uikit.components.AppButtonStyle
 import com.example.uikit.components.AppChip
+import com.example.uikit.components.AppSearchField
+import com.example.uikit.components.AppSelect
 import com.example.uikit.components.AppTextField
+import com.example.uikit.components.SelectOption
 import com.example.uikit.ui.spacing16
 import com.example.uikit.ui.spacing20
+import com.example.uikit.ui.textRegular
 import com.example.uikit.ui.title2Semibold
 
 /** Экран-витрина: показывает все компоненты UIKit во всех состояниях. */
 @Composable
 fun UiKitDemo(modifier: Modifier = Modifier) {
+    val genders = listOf(SelectOption("Мужской", "👨"), SelectOption("Женский", "👩"))
+
     var chipSelected by remember { mutableStateOf(true) }
     var empty by remember { mutableStateOf("") }
     var filled by remember { mutableStateOf("Иван") }
@@ -33,6 +40,10 @@ fun UiKitDemo(modifier: Modifier = Modifier) {
     var withError by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("123456789") }
     var date by remember { mutableStateOf("") }
+    var gender by remember { mutableStateOf<SelectOption?>(null) }
+    var gender2 by remember { mutableStateOf<SelectOption?>(genders[0]) }
+    var query by remember { mutableStateOf("") }
+    var showSheet by remember { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -74,6 +85,24 @@ fun UiKitDemo(modifier: Modifier = Modifier) {
         )
         AppTextField(password, { password = it }, isPassword = true)
         AppTextField(date, { date = it }, placeholderText = "--.--.----")
+
+        DemoTitle("Селект")
+        AppSelect(genders, gender, { gender = it }, placeholderText = "Пол")
+        AppSelect(genders, gender2, { gender2 = it }, placeholderText = "Пол")
+
+        DemoTitle("Поиск")
+        AppSearchField(query, { query = it })
+
+        DemoTitle("BottomSheet")
+        AppButton("Открыть BottomSheet", { showSheet = true }, style = AppButtonStyle.Outlined)
+        if (showSheet) {
+            AppBottomSheet(
+                onDismiss = { showSheet = false },
+                title = "Рубашка Воскресенье для машинного вязания"
+            ) {
+                Text("Описание товара. ".repeat(60), style = textRegular)
+            }
+        }
     }
 }
 

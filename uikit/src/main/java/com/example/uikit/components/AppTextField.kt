@@ -64,7 +64,6 @@ fun AppTextField(
     var focused by remember { mutableStateOf(false) }
     var passwordVisible by remember { mutableStateOf(false) }
     val isError = errorText != null
-    val shape = RoundedCornerShape(cornerRadius)
 
     val backgroundColor = if (isError) error.copy(alpha = 0.1f) else inputBackground
     val borderColor = when {
@@ -103,12 +102,9 @@ fun AppTextField(
             decorationBox = { innerTextField ->
                 Row(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp)
-                        .clip(shape)
-                        .background(backgroundColor)
-                        .border(1.dp, borderColor, shape)
+                        .fieldSurface(backgroundColor, borderColor)
                         .padding(horizontal = 14.dp),
+
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Box(modifier = Modifier.weight(1f)) {
