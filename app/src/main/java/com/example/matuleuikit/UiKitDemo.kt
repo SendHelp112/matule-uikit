@@ -30,6 +30,9 @@ import com.example.uikit.ui.spacing16
 import com.example.uikit.ui.spacing20
 import com.example.uikit.ui.textRegular
 import com.example.uikit.ui.title2Semibold
+import com.example.uikit.components.AppIcon
+import com.example.uikit.components.MatuleIcon
+import com.example.uikit.ui.description
 
 /** Экран-витрина: показывает все компоненты UIKit во всех состояниях. */
 @Composable
@@ -118,7 +121,12 @@ fun UiKitDemo(modifier: Modifier = Modifier) {
             inCart = true,
             onButtonClick = {}
         )
-
+        DemoTitle("Иконки (шрифт)")
+        MatuleIcon.entries.chunked(6).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing16)) {
+                row.forEach { AppIcon(it, tint = description) }
+            }
+        }
         DemoTitle("BottomSheet")
         AppButton("Открыть BottomSheet", { showSheet = true }, style = AppButtonStyle.Outlined)
         if (showSheet) {
