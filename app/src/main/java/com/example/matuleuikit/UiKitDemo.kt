@@ -19,10 +19,13 @@ import com.example.uikit.components.AppButton
 import com.example.uikit.components.AppButtonSize
 import com.example.uikit.components.AppButtonStyle
 import com.example.uikit.components.AppChip
+import com.example.uikit.components.AppHeader
+import com.example.uikit.components.AppProductCard
 import com.example.uikit.components.AppSearchField
 import com.example.uikit.components.AppSelect
 import com.example.uikit.components.AppTextField
 import com.example.uikit.components.SelectOption
+import com.example.uikit.components.delete
 import com.example.uikit.ui.spacing16
 import com.example.uikit.ui.spacing20
 import com.example.uikit.ui.textRegular
@@ -44,6 +47,7 @@ fun UiKitDemo(modifier: Modifier = Modifier) {
     var gender2 by remember { mutableStateOf<SelectOption?>(genders[0]) }
     var query by remember { mutableStateOf("") }
     var showSheet by remember { mutableStateOf(false) }
+    var inCart by remember { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -92,6 +96,28 @@ fun UiKitDemo(modifier: Modifier = Modifier) {
 
         DemoTitle("Поиск")
         AppSearchField(query, { query = it })
+
+        DemoTitle("Хэдер")
+        AppHeader(title = "Корзина", onBack = {}, actionIcon = delete, onAction = {})
+        AppHeader(
+            title = "Корзина", onBack = {}, actionIcon = delete, onAction = {}, centered = true
+        )
+
+        DemoTitle("Карточка")
+        AppProductCard(
+            title = "Рубашка Воскресенье для машинного вязания",
+            category = "Мужская одежда",
+            price = "300 ₽",
+            inCart = inCart,
+            onButtonClick = { inCart = !inCart }
+        )
+        AppProductCard(
+            title = "Рубашка Воскресенье для машинного вязания",
+            category = "Мужская одежда",
+            price = "300 ₽",
+            inCart = true,
+            onButtonClick = {}
+        )
 
         DemoTitle("BottomSheet")
         AppButton("Открыть BottomSheet", { showSheet = true }, style = AppButtonStyle.Outlined)

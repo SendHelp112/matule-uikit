@@ -23,3 +23,8 @@ val left = R.drawable.rounded_keyboard_arrow_left_24
 val mic = R.drawable.rounded_mic_24
 val search = R.drawable.rounded_search_24
 val send = R.drawable.rounded_send_24
+
+val tabHome = R.drawable.ic_tab_home
+val tabCatalog = R.drawable.ic_tab_catalog
+val tabProjects = R.drawable.ic_tab_projects
+val tabProfile = R.drawable.ic_tab_profile
