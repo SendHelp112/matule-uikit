@@ -8,7 +8,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.uikit.ui.accent
 import com.example.uikit.ui.inputStroke
 import com.example.uikit.ui.white
-
+/**
+ * Переключатель (Toggle): включён акцентным цветом, выключен серым.
+ *
+ * @param checked true, если переключатель включён.
+ * @param onCheckedChange вызывается при нажатии, получает новое состояние.
+ * @param modifier модификатор для внешних настроек.
+ */
 @Composable
 fun AppToggle(
     checked: Boolean,
